@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basketball & Campus — Persoonlijk Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b0f19;
+      color: #f8fafc;
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.85);
+      border: 1px solid rgba(51, 65, 85, 0.6);
+      backdrop-filter: blur(12px);
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+    }
+    .tab-active-school {
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+    }
+    .tab-active-home {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Navigatiebalk -->
+  <header class="sticky top-0 z-40 border-b border-slate-800 bg-[#0b0f19]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-indigo-600 flex items-center justify-center shadow-lg">
+          <i data-lucide="trophy" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-lg tracking-tight text-white">Basketball & Campus</h1>
+          <p class="text-xs text-slate-400 hidden sm:block">Jouw basketbalstatistieken & schoolhub</p>
+        </div>
+      </div>
+
+      <!-- Hoofdnavigatie -->
+      <nav class="flex items-center gap-1.5 bg-slate-900/90 p-1.5 rounded-xl border border-slate-800">
+        <button onclick="switchTab('overzicht')" id="nav-overzicht" class="tab-active-home px-3.5 py-1.5 rounded-lg text-sm font-semibold flex items-center gap-2 transition">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Overzicht</span>
+        </button>
+        <button onclick="switchTab('basketbal')" id="nav-basketbal" class="text-slate-300 hover:text-white px-3.5 py-1.5 rounded-lg text-sm font-semibold flex items-center gap-2 transition">
+          <i data-lucide="dribbble" class="w-4 h-4"></i>
+          <span>Basketbal</span>
+        </button>
+        <button onclick="switchTab('school')" id="nav-school" class="text-slate-300 hover:text-white px-3.5 py-1.5 rounded-lg text-sm font-semibold flex items-center gap-2 transition">
+          <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+          <span>School Hub</span>
+        </button>
+      </nav>
+
+      <!-- Acties rechts -->
+      <div class="flex items-center gap-2">
+        <button onclick="exportData()" title="Back-up downloaden" class="p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition">
+          <i data-lucide="download" class="w-4 h-4"></i>
+        </button>
+        <label title="Back-up terugzetten" class="p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition cursor-pointer">
+          <i data-lucide="upload" class="w-4 h-4"></i>
+          <input type="file" accept=".json" onchange="importData(event)" class="hidden" />
+        </label>
+        <button onclick="resetAllData()" title="Alles wissen" class="p-2 rounded-lg bg-slate-800/80 hover:bg-rose-900/60 text-slate-300 hover:text-rose-300 border border-slate-700 transition">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hoofdinhoud -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ==================== TAB 1: OVERZICHT ==================== -->
+    <section id="tab-overzicht" class="space-y-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Welkom terug! 👋</h2>
+          <p class="text-slate-400 mt-1">Hier zie je direct je seizoensgemiddelden en je schoolplanning voor vandaag.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="switchTab('basketbal'); openMatchModal();" class="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm flex items-center gap-2 shadow-lg shadow-orange-500/20 transition">
+            <i data-lucide="plus" class="w-4 h-4"></i> Wedstrijd toevoegen
+          </button>
+          <button onclick="switchTab('school')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm flex items-center gap-2 shadow-lg shadow-indigo-600/20 transition">
+            <i data-lucide="book-open" class="w-4 h-4"></i> Naar School Hub
+          </button>
+        </div>
+      </div>
+
+      <!-- Snelle KPI-kaarten -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between text-slate-400 text-sm">
+            <span>Punten per wedstrijd</span>
+            <span class="p-2 rounded-lg bg-orange-500/15 text-orange-400"><i data-lucide="flame" class="w-4 h-4"></i></span>
+          </div>
+          <p id="home-ppg" class="text-3xl font-extrabold text-white mt-2">0.0</p>
+          <p id="home-record" class="text-xs text-slate-400 mt-1">0 gewonnen - 0 verloren</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between text-slate-400 text-sm">
+            <span>Rebounds & Assists</span>
+            <span class="p-2 rounded-lg bg-amber-500/15 text-amber-400"><i data-lucide="activity" class="w-4 h-4"></i></span>
+          </div>
+          <p id="home-rpg-apg" class="text-3xl font-extrabold text-white mt-2">0.0 / 0.0</p>
+          <p class="text-xs text-slate-400 mt-1">RPG / APG gemiddelde</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between text-slate-400 text-sm">
+            <span>Openstaand huiswerk</span>
+            <span class="p-2 rounded-lg bg-indigo-500/15 text-indigo-400"><i data-lucide="check-square" class="w-4 h-4"></i></span>
+          </div>
+          <p id="home-tasks-count" class="text-3xl font-extrabold text-white mt-2">0</p>
+          <p class="text-xs text-slate-400 mt-1">Taken nog af te ronden</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between text
