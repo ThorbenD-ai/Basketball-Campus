@@ -135,4 +135,976 @@
         </div>
 
         <div class="glass-card rounded-2xl p-5">
-          <div class="flex items-center justify-between text
+          <div class="flex items-center justify-between text-slate-400 text-sm">
+            <span>Studieblokken vandaag</span>
+            <span class="p-2 rounded-lg bg-emerald-500/15 text-emerald-400"><i data-lucide="timer" class="w-4 h-4"></i></span>
+          </div>
+          <p id="home-pomodoro-count" class="text-3xl font-extrabold text-white mt-2">0</p>
+          <p class="text-xs text-slate-400 mt-1">Voltooide focussessies</p>
+        </div>
+      </div>
+
+      <!-- Snelkoppelingen & Laatste wedstrijd / Taken -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Schoolportalen -->
+        <div class="glass-card rounded-2xl p-6 space-y-4">
+          <h3 class="font-bold text-lg text-white flex items-center gap-2">
+            <i data-lucide="external-link" class="w-5 h-5 text-indigo-400"></i> Snelle Schoollinks
+          </h3>
+          <div id="home-quick-links" class="grid grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Laatste wedstrijd -->
+        <div class="glass-card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-lg text-white flex items-center gap-2">
+              <i data-lucide="trophy" class="w-5 h-5 text-orange-400"></i> Laatste Wedstrijd
+            </h3>
+            <button onclick="switchTab('basketbal')" class="text-xs text-orange-400 hover:underline">Alles bekijken</button>
+          </div>
+          <div id="home-last-game" class="text-sm text-slate-300">
+            Nog geen wedstrijden ingevoerd.
+          </div>
+        </div>
+
+        <!-- Eerstvolgende taken -->
+        <div class="glass-card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-lg text-white flex items-center gap-2">
+              <i data-lucide="list-todo" class="w-5 h-5 text-emerald-400"></i> Huiswerk & Deadlines
+            </h3>
+            <button onclick="switchTab('school')" class="text-xs text-indigo-400 hover:underline">Open planner</button>
+          </div>
+          <div id="home-upcoming-tasks" class="space-y-2 text-sm text-slate-300">
+            Geen openstaande taken!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: BASKETBAL STATS ==================== -->
+    <section id="tab-basketbal" class="hidden space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">🏀 Basketbal Statistieken</h2>
+          <p class="text-slate-400 mt-1">Houd al je wedstrijden, schotpercentages en efficiëntie bij.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="loadSampleBasketball()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-sm font-medium transition">
+            + Voorbeelddata laden
+          </button>
+          <button onclick="openMatchModal()" class="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm flex items-center gap-2 shadow-lg shadow-orange-500/20 transition">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i> Nieuwe Wedstrijd
+          </button>
+        </div>
+      </div>
+
+      <!-- Seizoensgemiddelden Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+        <div class="glass-card rounded-xl p-4 text-center">
+          <span class="text-xs font-semibold text-slate-400 uppercase">PPG</span>
+          <p id="stat-ppg" class="text-2xl font-extrabold text-orange-400 mt-1">0.0</p>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-center">
+          <span class="text-xs font-semibold text-slate-400 uppercase">RPG</span>
+          <p id="stat-rpg" class="text-2xl font-extrabold text-white mt-1">0.0</p>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-center">
+          <span class="text-xs font-semibold text-slate-400 uppercase">APG</span>
+          <p id="stat-apg" class="text-2xl font-extrabold text-white mt-1">0.0</p>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-center">
+          <span class="text-xs font-semibold text-slate-400 uppercase">SPG</span>
+          <p id="stat-spg" class="text-2xl font-extrabold text-white mt-1">0.0</p>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-center">
+          <span class="text-xs font-semibold text-slate-400 uppercase">BPG</span>
+          <p id="stat-bpg" class="text-2xl font-extrabold text-white mt-1">0.0</p>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-center">
+          <span class="text-xs font-semibold text-slate-400 uppercase">FG%</span>
+          <p id="stat-fg" class="text-2xl font-extrabold text-emerald-400 mt-1">0%</p>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-center">
+          <span class="text-xs font-semibold text-slate-400 uppercase">3P%</span>
+          <p id="stat-3p" class="text-2xl font-extrabold text-emerald-400 mt-1">0%</p>
+        </div>
+        <div class="glass-card rounded-xl p-4 text-center">
+          <span class="text-xs font-semibold text-slate-400 uppercase">FT% / EFF</span>
+          <p id="stat-ft-eff" class="text-lg font-extrabold text-amber-400 mt-1.5">0% / 0</p>
+        </div>
+      </div>
+
+      <!-- Puntenverloop grafiek -->
+      <div class="glass-card rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-bold text-lg text-white">Punten per wedstrijd (verloop)</h3>
+          <span id="total-games-badge" class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">0 wedstrijden</span>
+        </div>
+        <div id="points-chart" class="h-44 flex items-end gap-3 pt-6 pb-2 px-2 border-b border-slate-800 overflow-x-auto">
+          <p class="text-sm text-slate-500 w-full text-center my-auto">Voeg wedstrijden toe om je puntengrafiek te zien.</p>
+        </div>
+      </div>
+
+      <!-- Wedstrijdlogboek -->
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="font-bold text-lg text-white">Wedstrijdlogboek</h3>
+          <input type="text" id="match-search" oninput="renderBasketball()" placeholder="Zoek tegenstander of notitie..." class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500" />
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-800 text-slate-400 text-xs uppercase">
+                <th class="py-3 px-3">Datum</th>
+                <th class="py-3 px-3">Tegenstander</th>
+                <th class="py-3 px-3">Uitslag</th>
+                <th class="py-3 px-3">MIN</th>
+                <th class="py-3 px-3">PTS</th>
+                <th class="py-3 px-3">REB (O/D)</th>
+                <th class="py-3 px-3">AST</th>
+                <th class="py-3 px-3">STL/BLK</th>
+                <th class="py-3 px-3">TO/PF</th>
+                <th class="py-3 px-3">FG</th>
+                <th class="py-3 px-3">3P</th>
+                <th class="py-3 px-3">FT</th>
+                <th class="py-3 px-3">EFF</th>
+                <th class="py-3 px-3 text-right">Actie</th>
+              </tr>
+            </thead>
+            <tbody id="match-table-body" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SCHOOL HUB ==================== -->
+    <section id="tab-school" class="hidden space-y-8">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">🎓 School Hub</h2>
+        <p class="text-slate-400 mt-1">Al je schoolportalen, samenvatter, focustimer, cijfers en weekplanner op één plek.</p>
+      </div>
+
+      <!-- Snelle Links -->
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="font-bold text-lg text-white flex items-center gap-2">
+            <i data-lucide="bookmark" class="w-5 h-5 text-indigo-400"></i> Mijn Schoolportalen & Snelkoppelingen
+          </h3>
+          <form onsubmit="addQuickLink(event)" class="flex flex-wrap gap-2">
+            <input type="text" id="link-name" required placeholder="Naam (bijv. Quizlet)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white" />
+            <input type="url" id="link-url" required placeholder="https://..." class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm text-white" />
+            <button type="submit" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">+ Link</button>
+          </form>
+        </div>
+        <div id="school-links-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3"></div>
+      </div>
+
+      <!-- Grid met Tools -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Tool 1: Slimme Samenvatter -->
+        <div class="glass-card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-lg text-white flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-5 h-5 text-indigo-400"></i> Tekst Samenvatter
+            </h3>
+            <select id="summary-mode" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-200">
+              <option value="bullets">Kernpunten (Bullets)</option>
+              <option value="short">Korte samenvatting</option>
+              <option value="exam">Toetsvragen & Begrippen</option>
+            </select>
+          </div>
+          <textarea id="summary-input" rows="5" placeholder="Plak hier je leertekst, artikel of cursusnotities..." class="w-full bg-slate-900/90 border border-slate-700 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"></textarea>
+          <div class="flex items-center justify-between">
+            <span id="word-counter" class="text-xs text-slate-400">0 woorden</span>
+            <div class="flex gap-2">
+              <button onclick="document.getElementById('summary-input').value=''; document.getElementById('summary-output').innerHTML=''; updateWordCount();" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs hover:bg-slate-700">Wissen</button>
+              <button onclick="summarizeText()" class="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">Samenvatten</button>
+            </div>
+          </div>
+          <div id="summary-output" class="bg-slate-950/70 border border-slate-800 rounded-xl p-4 text-sm text-slate-200 min-h-[90px] whitespace-pre-line">
+            Je samenvatting verschijnt hier...
+          </div>
+        </div>
+
+        <!-- Tool 2: Studietimer (Pomodoro) -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-lg text-white flex items-center gap-2">
+              <i data-lucide="timer" class="w-5 h-5 text-emerald-400"></i> Studietimer (Pomodoro)
+            </h3>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold">
+              Sessies: <span id="pomodoro-sessions">0</span>
+            </span>
+          </div>
+
+          <div class="flex justify-center gap-2">
+            <button onclick="setTimerMode(25, 'Focus')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white">25m Focus</button>
+            <button onclick="setTimerMode(5, 'Korte Pauze')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white">5m Pauze</button>
+            <button onclick="setTimerMode(15, 'Lange Pauze')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white">15m Lange Pauze</button>
+          </div>
+
+          <div class="text-center py-4">
+            <p id="timer-label" class="text-xs uppercase tracking-widest text-slate-400 mb-1">Focus</p>
+            <div id="timer-display" class="text-6xl font-extrabold tracking-tight text-white font-mono">25:00</div>
+          </div>
+
+          <div class="flex justify-center gap-3">
+            <button onclick="startTimer()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center gap-2">
+              <i data-lucide="play" class="w-4 h-4"></i> Start
+            </button>
+            <button onclick="pauseTimer()" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm flex items-center gap-2">
+              <i data-lucide="pause" class="w-4 h-4"></i> Pauze
+            </button>
+            <button onclick="resetTimer()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Tool 3: Huiswerk To-Do Lijst -->
+        <div class="glass-card rounded-2xl p-6 space-y-4">
+          <h3 class="font-bold text-lg text-white flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-400"></i> Huiswerk & To-Do Lijst
+          </h3>
+          <form onsubmit="addTodo(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <input type="text" id="todo-subject" required placeholder="Vak (bijv. Wiskunde)" class="sm:col-span-3 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+            <input type="text" id="todo-text" required placeholder="Wat moet je doen?" class="sm:col-span-5 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+            <input type="date" id="todo-date" class="sm:col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-2 py-2 text-xs text-slate-300" />
+            <button type="submit" class="sm:col-span-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl py-2 text-sm">Toevoegen</button>
+          </form>
+          <ul id="todo-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></ul>
+        </div>
+
+        <!-- Tool 4: Cijfergemiddelde & Doelcijfer Berekenaar -->
+        <div class="glass-card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-lg text-white flex items-center gap-2">
+              <i data-lucide="calculator" class="w-5 h-5 text-amber-400"></i> Cijferberekenaar
+            </h3>
+            <span class="text-sm font-bold text-amber-400">Gemiddelde: <span id="grade-avg">-</span></span>
+          </div>
+
+          <form onsubmit="addGrade(event)" class="grid grid-cols-12 gap-2">
+            <input type="text" id="grade-name" required placeholder="Toets / Vak" class="col-span-5 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+            <input type="number" step="0.1" min="0" max="100" id="grade-score" required placeholder="Cijfer (bijv. 7.5)" class="col-span-3 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+            <input type="number" step="0.5" min="0.5" max="20" id="grade-weight" value="1" required placeholder="Weging" class="col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white" />
+            <button type="submit" class="col-span-2 bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-xl py-2 text-sm">+</button>
+          </form>
+
+          <div id="grades-list" class="space-y-1.5 max-h-36 overflow-y-auto text-sm"></div>
+
+          <!-- Wat moet ik halen? -->
+          <div class="pt-3 border-t border-slate-800 flex flex-wrap items-center gap-2 text-xs">
+            <span class="text-slate-400">Ik wil gemiddeld een</span>
+            <input type="number" step="0.1" id="target-avg" value="7.0" oninput="calculateTargetGrade()" class="w-16 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-white" />
+            <span class="text-slate-400">staan (volgende weging</span>
+            <input type="number" step="0.5" id="next-weight" value="1" oninput="calculateTargetGrade()" class="w-14 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-white" />
+            <span class="text-slate-400">) → Nodig:</span>
+            <span id="needed-grade" class="font-bold text-emerald-400">-</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tool 5: Weekplanner -->
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <h3 class="font-bold text-lg text-white flex items-center gap-2">
+            <i data-lucide="calendar-days" class="w-5 h-5 text-indigo-400"></i> Weekplanner (School & Training)
+          </h3>
+          <button onclick="clearWeekPlanner()" class="text-xs text-slate-400 hover:text-rose-400 self-start sm:self-auto">Week leegmaken</button>
+        </div>
+        <div id="week-planner-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal: Nieuwe Wedstrijd Toevoegen -->
+  <div id="match-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-xl font-bold text-white">🏀 Wedstrijdstatistieken toevoegen</h3>
+        <button onclick="closeMatchModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <form onsubmit="saveMatch(event)" class="space-y-4 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-slate-400 text-xs mb-1">Datum</label>
+            <input type="date" id="m-date" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-400 text-xs mb-1">Tegenstander</label>
+            <input type="text" id="m-opp" required placeholder="Bijv. Antwerp Giants" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-400 text-xs mb-1">Thuis / Uit</label>
+            <select id="m-loc" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+              <option value="Thuis">Thuis</option>
+              <option value="Uit">Uit</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-slate-400 text-xs mb-1">Resultaat</label>
+            <select id="m-res" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+              <option value="W">Gewonnen (W)</option>
+              <option value="V">Verloren (V)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-slate-400 text-xs mb-1">Eindstand (bijv. 78-72)</label>
+            <input type="text" id="m-score" placeholder="78-72" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-400 text-xs mb-1">Minuten (MIN)</label>
+            <input type="number" id="m-min" min="0" max="60" value="28" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-slate-800">
+          <div>
+            <label class="block text-slate-400 text-xs mb-1">Punten (PTS)</label>
+            <input type="number" id="m-pts" min="0" value="0" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-400 text-xs mb-1">Aanv. Rebounds (OREB)</label>
+            <input type="number" id="m-oreb" min="0" value="0" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-400 text-xs mb-1">Verd. Rebounds (DREB)</label>
+            <input type="number" id="m-dreb" min="0" value="0" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-400 text-xs mb-1">Assists (AST)</label>
+            <input type="number" id="m-ast" min="0" value="0" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-400 text-xs mb-1">Steals (STL)</label>
+            <input type="number" id="m-stl" min="0" value="0" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-400 text-xs mb-1">Blocks (BLK)</label>
+            <input type="number" id="m-blk" min="0" value="0" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-400 text-xs mb-1">Turnovers (TO)</label>
+            <input type="number" id="m-to" min="0" value="0" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-400 text-xs mb-1">Fouten (PF)</label>
+            <input type="number" id="m-pf" min="0" max="5" value="0" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+          </div>
+        </div>
+
+        <!-- Schotstatistieken -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-800">
+          <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+            <span class="text-xs font-semibold text-slate-300 block mb-2">Veldworpen (FG Raak / Poging)</span>
+            <div class="flex items-center gap-2">
+              <input type="number" id="m-fgm" min="0" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-white" />
+              <span class="text-slate-500">/</span>
+              <input type="number" id="m-fga" min="0" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-white" />
+            </div>
+          </div>
+          <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+            <span class="text-xs font-semibold text-slate-300 block mb-2">Driepunters (3P Raak / Poging)</span>
+            <div class="flex items-center gap-2">
+              <input type="number" id="m-3pm" min="0" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-white" />
+              <span class="text-slate-500">/</span>
+              <input type="number" id="m-3pa" min="0" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-white" />
+            </div>
+          </div>
+          <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+            <span class="text-xs font-semibold text-slate-300 block mb-2">Vrije Worpen (FT Raak / Poging)</span>
+            <div class="flex items-center gap-2">
+              <input type="number" id="m-ftm" min="0" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-white" />
+              <span class="text-slate-500">/</span>
+              <input type="number" id="m-fta" min="0" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-white" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-slate-400 text-xs mb-1">Notitie (optioneel)</label>
+          <input type="text" id="m-note" placeholder="Bijv. Sterke verdediging in het 4e kwart" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeMatchModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700">Annuleren</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold">Wedstrijd opslaan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="border-t border-slate-800/80 py-4 text-center text-xs text-slate-500">
+    Basketball & Campus — Alles wordt automatisch lokaal in je browser opgeslagen.
+  </footer>
+
+  <script>
+    // ==================== STATE & OPSLAG ====================
+    const STORAGE_KEY = 'basketball_campus_data_v1';
+
+    const defaultData = {
+      matches: [],
+      links: [
+        { id: '1', name: 'Smartschool', url: 'https://www.smartschool.be', icon: 'school', color: 'text-orange-400' },
+        { id: '2', name: 'Google Drive', url: 'https://drive.google.com', icon: 'hard-drive', color: 'text-blue-400' },
+        { id: '3', name: 'Google Docs', url: 'https://docs.google.com', icon: 'file-text', color: 'text-sky-400' },
+        { id: '4', name: 'Google Slides', url: 'https://slides.google.com', icon: 'presentation', color: 'text-amber-400' }
+      ],
+      todos: [
+        { id: 't1', subject: 'Wiskunde', text: 'Oefeningen hoofdstuk 4 afmaken', date: '', done: false },
+        { id: 't2', subject: 'Geschiedenis', text: 'Samenvatting leerstof herhalen', date: '', done: false }
+      ],
+      grades: [],
+      planner: {
+        Maandag: ['16:00 Basketbaltraining'],
+        Dinsdag: ['19:00 Huiswerk Wiskunde'],
+        Woensdag: ['15:30 Schottraining'],
+        Donderdag: ['18:30 Herhalen Frans'],
+        Vrijdag: ['Vrije avond'],
+        Zaterdag: ['14:00 Competitiewedstrijd'],
+        Zondag: ['Schooltas & planning voorbereiden']
+      },
+      pomodoroSessions: 0
+    };
+
+    let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(defaultData);
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      renderAll();
+    }
+
+    // ==================== NAVIGATIE ====================
+    function switchTab(tabName) {
+      ['overzicht', 'basketbal', 'school'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`nav-${t}`);
+        btn.className = 'text-slate-300 hover:text-white px-3.5 py-1.5 rounded-lg text-sm font-semibold flex items-center gap-2 transition';
+      });
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`nav-${tabName}`);
+      if (tabName === 'overzicht') activeBtn.classList.add('tab-active-home');
+      if (tabName === 'basketbal') activeBtn.classList.add('tab-active');
+      if (tabName === 'school') activeBtn.classList.add('tab-active-school');
+    }
+
+    // ==================== BASKETBAL FUNCTIES ====================
+    function openMatchModal() {
+      document.getElementById('m-date').valueAsDate = new Date();
+      document.getElementById('match-modal').classList.remove('hidden');
+    }
+
+    function closeMatchModal() {
+      document.getElementById('match-modal').classList.add('hidden');
+    }
+
+    function saveMatch(e) {
+      e.preventDefault();
+      const match = {
+        id: Date.now().toString(),
+        date: document.getElementById('m-date').value,
+        opp: document.getElementById('m-opp').value.trim(),
+        loc: document.getElementById('m-loc').value,
+        res: document.getElementById('m-res').value,
+        score: document.getElementById('m-score').value.trim() || '-',
+        min: Number(document.getElementById('m-min').value) || 0,
+        pts: Number(document.getElementById('m-pts').value) || 0,
+        oreb: Number(document.getElementById('m-oreb').value) || 0,
+        dreb: Number(document.getElementById('m-dreb').value) || 0,
+        ast: Number(document.getElementById('m-ast').value) || 0,
+        stl: Number(document.getElementById('m-stl').value) || 0,
+        blk: Number(document.getElementById('m-blk').value) || 0,
+        to: Number(document.getElementById('m-to').value) || 0,
+        pf: Number(document.getElementById('m-pf').value) || 0,
+        fgm: Number(document.getElementById('m-fgm').value) || 0,
+        fga: Number(document.getElementById('m-fga').value) || 0,
+        tpm: Number(document.getElementById('m-3pm').value) || 0,
+        tpa: Number(document.getElementById('m-3pa').value) || 0,
+        ftm: Number(document.getElementById('m-ftm').value) || 0,
+        fta: Number(document.getElementById('m-fta').value) || 0,
+        note: document.getElementById('m-note').value.trim()
+      };
+      appData.matches.unshift(match);
+      closeMatchModal();
+      e.target.reset();
+      saveData();
+    }
+
+    function deleteMatch(id) {
+      appData.matches = appData.matches.filter(m => m.id !== id);
+      saveData();
+    }
+
+    function calcEfficiency(m) {
+      const reb = m.oreb + m.dreb;
+      const missedFG = Math.max(0, m.fga - m.fgm);
+      const missedFT = Math.max(0, m.fta - m.ftm);
+      return (m.pts + reb + m.ast + m.stl + m.blk) - (missedFG + missedFT + m.to);
+    }
+
+    function loadSampleBasketball() {
+      appData.matches = [
+        { id: 's1', date: '2026-12-06', opp: 'Antwerp Giants U18', loc: 'Thuis', res: 'W', score: '82-74', min: 32, pts: 24, oreb: 2, dreb: 6, ast: 7, stl: 3, blk: 1, to: 2, pf: 2, fgm: 9, fga: 16, tpm: 3, tpa: 6, ftm: 3, fta: 4, note: 'Sterke 2e helft' },
+        { id: 's2', date: '2026-11-29', opp: 'BC Kontich Wolves', loc: 'Uit', res: 'W', score: '71-65', min: 30, pts: 18, oreb: 1, dreb: 5, ast: 5, stl: 2, blk: 0, to: 3, pf: 3, fgm: 7, fga: 14, tpm: 2, tpa: 5, ftm: 2, fta: 2, note: 'Goede verdediging' },
+        { id: 's3', date: '2026-11-22', opp: 'Kangoeroes Mechelen', loc: 'Thuis', res: 'V', score: '68-73', min: 34, pts: 21, oreb: 3, dreb: 7, ast: 4, stl: 1, blk: 2, to: 4, pf: 4, fgm: 8, fga: 18, tpm: 2, tpa: 7, ftm: 3, fta: 5, note: 'Spannend tot de laatste minuut' }
+      ];
+      saveData();
+    }
+
+    function renderBasketball() {
+      const matches = appData.matches;
+      const n = matches.length;
+      const search = (document.getElementById('match-search')?.value || '').toLowerCase();
+
+      let pts = 0, reb = 0, ast = 0, stl = 0, blk = 0, fgm = 0, fga = 0, tpm = 0, tpa = 0, ftm = 0, fta = 0, eff = 0, wins = 0;
+
+      matches.forEach(m => {
+        pts += m.pts;
+        reb += (m.oreb + m.dreb);
+        ast += m.ast;
+        stl += m.stl;
+        blk += m.blk;
+        fgm += m.fgm; fga += m.fga;
+        tpm += m.tpm; tpa += m.tpa;
+        ftm += m.ftm; fta += m.fta;
+        eff += calcEfficiency(m);
+        if (m.res === 'W') wins++;
+      });
+
+      const ppg = n ? (pts / n).toFixed(1) : '0.0';
+      const rpg = n ? (reb / n).toFixed(1) : '0.0';
+      const apg = n ? (ast / n).toFixed(1) : '0.0';
+      const spg = n ? (stl / n).toFixed(1) : '0.0';
+      const bpg = n ? (blk / n).toFixed(1) : '0.0';
+      const fgPct = fga ? Math.round((fgm / fga) * 100) + '%' : '0%';
+      const tpPct = tpa ? Math.round((tpm / tpa) * 100) + '%' : '0%';
+      const ftPct = fta ? Math.round((ftm / fta) * 100) + '%' : '0%';
+      const avgEff = n ? (eff / n).toFixed(1) : '0';
+
+      document.getElementById('stat-ppg').textContent = ppg;
+      document.getElementById('stat-rpg').textContent = rpg;
+      document.getElementById('stat-apg').textContent = apg;
+      document.getElementById('stat-spg').textContent = spg;
+      document.getElementById('stat-bpg').textContent = bpg;
+      document.getElementById('stat-fg').textContent = fgPct;
+      document.getElementById('stat-3p').textContent = tpPct;
+      document.getElementById('stat-ft-eff').textContent = `${ftPct} / ${avgEff}`;
+      document.getElementById('total-games-badge').textContent = `${n} wedstrijden`;
+
+      // Overzicht tab update
+      document.getElementById('home-ppg').textContent = ppg;
+      document.getElementById('home-record').textContent = `${wins} gewonnen - ${n - wins} verloren`;
+      document.getElementById('home-rpg-apg').textContent = `${rpg} / ${apg}`;
+
+      const lastGameEl = document.getElementById('home-last-game');
+      if (n > 0) {
+        const last = matches[0];
+        lastGameEl.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-white">${last.opp} (${last.loc})</span>
+              <span class="px-2 py-0.5 rounded text-xs font-bold ${last.res === 'W' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'}">${last.res} • ${last.score}</span>
+            </div>
+            <div class="flex gap-4 text-xs text-slate-300">
+              <span><strong class="text-orange-400">${last.pts}</strong> PTS</span>
+              <span><strong>${last.oreb + last.dreb}</strong> REB</span>
+              <span><strong>${last.ast}</strong> AST</span>
+              <span>EFF: <strong class="text-amber-400">${calcEfficiency(last)}</strong></span>
+            </div>
+          </div>`;
+      } else {
+        lastGameEl.innerHTML = `<p class="text-slate-500">Nog geen wedstrijden ingevoerd.</p>`;
+      }
+
+      // Grafiek
+      const chartEl = document.getElementById('points-chart');
+      if (n === 0) {
+        chartEl.innerHTML = `<p class="text-sm text-slate-500 w-full text-center my-auto">Voeg wedstrijden toe om je puntengrafiek te zien.</p>`;
+      } else {
+        const reversed = [...matches].reverse().slice(-10);
+        const maxPts = Math.max(...reversed.map(m => m.pts), 20);
+        chartEl.innerHTML = reversed.map(m => {
+          const heightPct = Math.max(12, Math.round((m.pts / maxPts) * 100));
+          return `
+            <div class="flex-1 min-w-[48px] flex flex-col items-center gap-1.5">
+              <span class="text-xs font-bold text-orange-400">${m.pts}</span>
+              <div style="height: ${heightPct}%" class="w-full max-w-[36px] rounded-t-lg bg-gradient-to-t from-orange-600 to-amber-400 transition-all"></div>
+              <span class="text-[10px] text-slate-400 truncate max-w-[60px]">${m.opp.split(' ')[0]}</span>
+            </div>`;
+        }).join('');
+      }
+
+      // Tabel
+      const tbody = document.getElementById('match-table-body');
+      const filtered = matches.filter(m => m.opp.toLowerCase().includes(search) || (m.note && m.note.toLowerCase().includes(search)));
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="14" class="py-6 text-center text-slate-500">Geen wedstrijden gevonden.</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map(m => `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="py-3 px-3 text-slate-400 whitespace-nowrap">${m.date}</td>
+            <td class="py-3 px-3 font-semibold text-white">
+              ${m.opp} <span class="text-xs text-slate-500">(${m.loc})</span>
+              ${m.note ? `<div class="text-xs font-normal text-slate-400">${m.note}</div>` : ''}
+            </td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded text-xs font-bold ${m.res === 'W' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'}">${m.res}</span>
+              <span class="text-slate-300 ml-1">${m.score}</span>
+            </td>
+            <td class="py-3 px-3 text-slate-300">${m.min}</td>
+            <td class="py-3 px-3 font-bold text-orange-400">${m.pts}</td>
+            <td class="py-3 px-3 text-slate-200">${m.oreb + m.dreb} <span class="text-xs text-slate-500">(${m.oreb}/${m.dreb})</span></td>
+            <td class="py-3 px-3 text-slate-200">${m.ast}</td>
+            <td class="py-3 px-3 text-slate-300">${m.stl}/${m.blk}</td>
+            <td class="py-3 px-3 text-slate-400">${m.to}/${m.pf}</td>
+            <td class="py-3 px-3 text-slate-300">${m.fgm}/${m.fga}</td>
+            <td class="py-3 px-3 text-slate-300">${m.tpm}/${m.tpa}</td>
+            <td class="py-3 px-3 text-slate-300">${m.ftm}/${m.fta}</td>
+            <td class="py-3 px-3 font-bold text-amber-400">${calcEfficiency(m)}</td>
+            <td class="py-3 px-3 text-right">
+              <button onclick="deleteMatch('${m.id}')" class="text-slate-500 hover:text-rose-400 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            </td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    // ==================== SCHOOL LINKS ====================
+    function addQuickLink(e) {
+      e.preventDefault();
+      const name = document.getElementById('link-name').value.trim();
+      const url = document.getElementById('link-url').value.trim();
+      appData.links.push({ id: Date.now().toString(), name, url, icon: 'globe', color: 'text-indigo-400' });
+      e.target.reset();
+      saveData();
+    }
+
+    function deleteQuickLink(id) {
+      appData.links = appData.links.filter(l => l.id !== id);
+      saveData();
+    }
+
+    function renderLinks() {
+      const html = appData.links.map(l => `
+        <div class="group relative flex items-center justify-between p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-indigo-500/60 transition">
+          <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 flex-1 min-w-0">
+            <i data-lucide="${l.icon || 'external-link'}" class="w-5 h-5 ${l.color || 'text-indigo-400'} shrink-0"></i>
+            <span class="font-semibold text-sm text-white truncate">${l.name}</span>
+          </a>
+          <button onclick="deleteQuickLink('${l.id}')" class="opacity-0 group-hover:opacity-100 text-slate-500 hover:text-rose-400 ml-2 transition">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      `).join('');
+      document.getElementById('school-links-grid').innerHTML = html;
+      document.getElementById('home-quick-links').innerHTML = appData.links.slice(0, 4).map(l => `
+        <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-indigo-500/60 transition">
+          <i data-lucide="${l.icon || 'external-link'}" class="w-4 h-4 ${l.color || 'text-indigo-400'}"></i>
+          <span class="font-semibold text-xs text-white truncate">${l.name}</span>
+        </a>
+      `).join('');
+    }
+
+    // ==================== TEKST SAMENVATTER ====================
+    document.getElementById('summary-input').addEventListener('input', updateWordCount);
+
+    function updateWordCount() {
+      const text = document.getElementById('summary-input').value.trim();
+      const words = text ? text.split(/\s+/).length : 0;
+      document.getElementById('word-counter').textContent = `${words} woorden`;
+    }
+
+    function summarizeText() {
+      const text = document.getElementById('summary-input').value.trim();
+      const mode = document.getElementById('summary-mode').value;
+      const out = document.getElementById('summary-output');
+
+      if (!text) {
+        out.textContent = 'Plak eerst een tekst hierboven om samen te vatten.';
+        return;
+      }
+
+      const sentences = text.match(/[^.!?]+[.!?]+/g) || [text];
+      const cleanSentences = sentences.map(s => s.trim()).filter(s => s.length > 12);
+
+      if (mode === 'bullets') {
+        const top = cleanSentences.slice(0, Math.min(5, cleanSentences.length));
+        out.innerHTML = top.map(s => `• ${s}`).join('\n');
+      } else if (mode === 'short') {
+        const count = Math.max(1, Math.ceil(cleanSentences.length * 0.35));
+        out.textContent = cleanSentences.slice(0, count).join(' ');
+      } else {
+        const keywords = [...new Set(text.split(/\W+/).filter(w => w.length > 7))].slice(0, 6);
+        out.innerHTML = `📌 Belangrijke begrippen:\n${keywords.length ? keywords.map(k => `- ${k}`).join('\n') : '- Geen lange kernwoorden gevonden'}\n\n❓ Oefenvraag:\nLeg in je eigen woorden uit wat de kern is van: "${cleanSentences[0] || text.slice(0, 80)}..."`;
+      }
+    }
+
+    // ==================== STUDIETIMER (POMODORO) ====================
+    let timerSeconds = 25 * 60;
+    let timerInterval = null;
+    let currentTimerLabel = 'Focus';
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const secs = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+      document.getElementById('timer-label').textContent = currentTimerLabel;
+      document.getElementById('pomodoro-sessions').textContent = appData.pomodoroSessions;
+      document.getElementById('home-pomodoro-count').textContent = appData.pomodoroSessions;
+    }
+
+    function setTimerMode(minutes, label) {
+      pauseTimer();
+      timerSeconds = minutes * 60;
+      currentTimerLabel = label;
+      updateTimerDisplay();
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerDisplay();
+        } else {
+          pauseTimer();
+          if (currentTimerLabel === 'Focus') {
+            appData.pomodoroSessions++;
+            saveData();
+          }
+          alert(`Tijd is om! (${currentTimerLabel})`);
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timerSeconds = 25 * 60;
+      currentTimerLabel = 'Focus';
+      updateTimerDisplay();
+    }
+
+    // ==================== TO-DO LIJST ====================
+    function addTodo(e) {
+      e.preventDefault();
+      appData.todos.unshift({
+        id: Date.now().toString(),
+        subject: document.getElementById('todo-subject').value.trim(),
+        text: document.getElementById('todo-text').value.trim(),
+        date: document.getElementById('todo-date').value,
+        done: false
+      });
+      e.target.reset();
+      saveData();
+    }
+
+    function toggleTodo(id) {
+      const item = appData.todos.find(t => t.id === id);
+      if (item) item.done = !item.done;
+      saveData();
+    }
+
+    function deleteTodo(id) {
+      appData.todos = appData.todos.filter(t => t.id !== id);
+      saveData();
+    }
+
+    function renderTodos() {
+      const list = document.getElementById('todo-list');
+      const openTasks = appData.todos.filter(t => !t.done);
+      document.getElementById('home-tasks-count').textContent = openTasks.length;
+
+      list.innerHTML = appData.todos.map(t => `
+        <li class="flex items-center justify-between p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+          <label class="flex items-center gap-3 cursor-pointer flex-1 min-w-0">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTodo('${t.id}')" class="w-4 h-4 accent-indigo-500 rounded" />
+            <div class="truncate">
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 mr-1.5">${t.subject}</span>
+              <span class="text-sm ${t.done ? 'line-through text-slate-500' : 'text-white'}">${t.text}</span>
+              ${t.date ? `<span class="text-xs text-slate-400 ml-2">📅 ${t.date}</span>` : ''}
+            </div>
+          </label>
+          <button onclick="deleteTodo('${t.id}')" class="text-slate-500 hover:text-rose-400 ml-2"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+        </li>
+      `).join('') || `<p class="text-sm text-slate-500 text-center py-4">Geen taken op je lijst!</p>`;
+
+      document.getElementById('home-upcoming-tasks').innerHTML = openTasks.slice(0, 3).map(t => `
+        <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
+          <span class="truncate"><strong class="text-indigo-400">${t.subject}:</strong> ${t.text}</span>
+          ${t.date ? `<span class="text-xs text-slate-500 ml-2 shrink-0">${t.date}</span>` : ''}
+        </div>
+      `).join('') || `<p class="text-slate-500">Alles is afgerond! 🎉</p>`;
+    }
+
+    // ==================== CIJFERBEREKENAAR ====================
+    function addGrade(e) {
+      e.preventDefault();
+      appData.grades.push({
+        id: Date.now().toString(),
+        name: document.getElementById('grade-name').value.trim(),
+        score: parseFloat(document.getElementById('grade-score').value),
+        weight: parseFloat(document.getElementById('grade-weight').value) || 1
+      });
+      e.target.reset();
+      document.getElementById('grade-weight').value = 1;
+      saveData();
+    }
+
+    function deleteGrade(id) {
+      appData.grades = appData.grades.filter(g => g.id !== id);
+      saveData();
+    }
+
+    function renderGrades() {
+      const list = document.getElementById('grades-list');
+      let totalWeighted = 0, totalWeight = 0;
+
+      appData.grades.forEach(g => {
+        totalWeighted += g.score * g.weight;
+        totalWeight += g.weight;
+      });
+
+      const avg = totalWeight ? (totalWeighted / totalWeight).toFixed(2) : '-';
+      document.getElementById('grade-avg').textContent = avg;
+
+      list.innerHTML = appData.grades.map(g => `
+        <div class="flex items-center justify-between px-3 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800">
+          <span class="text-slate-200">${g.name} <span class="text-xs text-slate-500">(${g.weight}x)</span></span>
+          <div class="flex items-center gap-3">
+            <span class="font-bold text-amber-400">${g.score}</span>
+            <button onclick="deleteGrade('${g.id}')" class="text-slate-500 hover:text-rose-400"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+          </div>
+        </div>
+      `).join('') || `<p class="text-xs text-slate-500">Voeg je toetscijfers toe om je gemiddelde te berekenen.</p>`;
+
+      calculateTargetGrade();
+    }
+
+    function calculateTargetGrade() {
+      const target = parseFloat(document.getElementById('target-avg').value);
+      const nextW = parseFloat(document.getElementById('next-weight').value) || 1;
+      let totalWeighted = 0, totalWeight = 0;
+      appData.grades.forEach(g => {
+        totalWeighted += g.score * g.weight;
+        totalWeight += g.weight;
+      });
+
+      if (!target || totalWeight === 0) {
+        document.getElementById('needed-grade').textContent = target ? target.toFixed(1) : '-';
+        return;
+      }
+      const needed = ((target * (totalWeight + nextW)) - totalWeighted) / nextW;
+      document.getElementById('needed-grade').textContent = needed.toFixed(2);
+    }
+
+    // ==================== WEEKPLANNER ====================
+    const days = ['Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag', 'Zondag'];
+
+    function addPlannerItem(day) {
+      const input = document.getElementById(`plan-input-${day}`);
+      const val = input.value.trim();
+      if (!val) return;
+      if (!appData.planner[day]) appData.planner[day] = [];
+      appData.planner[day].push(val);
+      input.value = '';
+      saveData();
+    }
+
+    function removePlannerItem(day, idx) {
+      appData.planner[day].splice(idx, 1);
+      saveData();
+    }
+
+    function clearWeekPlanner() {
+      if (!confirm('Wil je de hele weekplanner leegmaken?')) return;
+      days.forEach(d => appData.planner[d] = []);
+      saveData();
+    }
+
+    function renderPlanner() {
+      const grid = document.getElementById('week-planner-grid');
+      grid.innerHTML = days.map(day => {
+        const items = appData.planner[day] || [];
+        return `
+          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 flex flex-col justify-between space-y-3">
+            <div>
+              <h4 class="font-bold text-xs uppercase tracking-wider text-indigo-400 border-b border-slate-800 pb-2 mb-2">${day}</h4>
+              <ul class="space-y-1.5 text-xs">
+                ${items.map((item, idx) => `
+                  <li class="flex items-start justify-between gap-1 bg-slate-950/80 p-2 rounded-lg text-slate-200">
+                    <span>${item}</span>
+                    <button onclick="removePlannerItem('${day}', ${idx})" class="text-slate-500 hover:text-rose-400 shrink-0">×</button>
+                  </li>
+                `).join('') || `<li class="text-slate-600 italic">Nog niets gepland</li>`}
+              </ul>
+            </div>
+            <div class="flex gap-1 pt-1">
+              <input type="text" id="plan-input-${day}" onkeydown="if(event.key==='Enter') addPlannerItem('${day}')" placeholder="+ Item..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white" />
+              <button onclick="addPlannerItem('${day}')" class="px-2 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">+</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // ==================== BACK-UP & RESET ====================
+    function exportData() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `basketball-campus-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          appData = JSON.parse(ev.target.result);
+          saveData();
+          alert('Back-up succesvol hersteld!');
+        } catch {
+          alert('Ongeldig back-upbestand.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllData() {
+      if (!confirm('Weet je zeker dat je alle statistieken, taken en cijfers wilt wissen?')) return;
+      appData = structuredClone(defaultData);
+      saveData();
+    }
+
+    // ==================== INITIALISATIE ====================
+    function renderAll() {
+      renderBasketball();
+      renderLinks();
+      renderTodos();
+      renderGrades();
+      renderPlanner();
+      updateTimerDisplay();
+      lucide.createIcons();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
